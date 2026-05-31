@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMIR DAHIT - INFINITE MULTI-APPEAL ENGINE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #020202;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        #matrixCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            opacity: 0.65;
+        }
+
+        @keyframes borderColors {
+            0%, 100% { border-color: #ff0000; box-shadow: 0 0 25px #ff0000; }
+            25% { border-color: #00ff00; box-shadow: 0 0 25px #00ff00; }
+            50% { border-color: #ffff00; box-shadow: 0 0 25px #ffff00; }
+            75% { border-color: #00ffff; box-shadow: 0 0 25px #00ffff; }
+        }
+
+        .main-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 20px;
+        }
+
+        .vip-container {
+            width: 100%;
+            background: rgba(6, 6, 6, 0.35); 
+            backdrop-filter: blur(5px); 
+            border: 3px solid #ff0000;
+            animation: borderColors 10s infinite linear;
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .header-tag {
+            font-size: 12px;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 0 0 5px #00ffff;
+        }
+
+        .brand-logo {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        .brand-logo .samir { color: #ff0000; text-shadow: 0 0 10px #ff0000; }
+        .brand-logo .dahit { color: #00ff00; text-shadow: 0 0 10px #00ff00; }
+        .brand-logo .docs-yellow { color: #ffff00; text-shadow: 0 0 12px #ffff00; }
+
+        .line-divider {
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+            margin: 15px 0;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            color: #00ff00;
+            margin-bottom: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(15, 15, 15, 0.7);
+            border: 1px solid #ff0000;
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 14px;
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .gen-btn {
+            width: 100%;
+            padding: 14px;
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+        .gen-btn:hover {
+            background: #00ff00;
+            color: #000;
+            box-shadow: 0 0 15px #00ff00;
+        }
+
+        .output-box {
+            margin-top: 20px;
+            background: rgba(5, 5, 5, 0.8);
+            border: 1px solid #ffff00;
+            border-radius: 10px;
+            padding: 15px;
+            display: none;
+            text-align: left;
+        }
+        .output-title {
+            color: #ffff00;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .appeal-text {
+            background: #000;
+            padding: 15px;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 13px;
+            white-space: pre-wrap;
+            max-height: 260px;
+            overflow-y: auto;
+            border: 1px solid #333;
+            line-height: 1.5;
+        }
+        .copy-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px;
+            background: #ffff00;
+            color: #000;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+        .copy-btn:hover { box-shadow: 0 0 10px #ffff00; }
+
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .vip-btn {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            padding: 13px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            background: rgba(15, 15, 15, 0.6);
+            box-sizing: border-box;
+        }
+        .vip-btn i { font-size: 20px; margin-right: 15px; width: 25px; text-align: center; }
+
+        .whatsapp-link { border: 1px solid #25d366; color: #25d366; }
+        .whatsapp-link:hover { background: #25d366; color: #fff; box-shadow: 0 0 15px #25d366; }
+
+        .instagram-link { border: 1px solid #e1306c; color: #e1306c; }
+        .instagram-link:hover { background: #e1306c; color: #fff; box-shadow: 0 0 15px #e1306c; }
+
+        .telegram-link { border: 1px solid #0088cc; color: #0088cc; }
+        .telegram-link:hover { background: #0088cc; color: #fff; box-shadow: 0 0 15px #0088cc; }
+
+        .facebook-link { border: 1px solid #1877f2; color: #1877f2; }
+        .facebook-link:hover { background: #1877f2; color: #fff; box-shadow: 0 0 15px #1877f2; }
+
+        .copyright { font-size: 10px; color: #888; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<canvas id="matrixCanvas"></canvas>
+
+<div class="main-wrapper">
+
+    <div class="vip-container">
+        <div class="header-tag"><i class="fa-brands fa-facebook"></i> FB Multi-Template System</div>
+        
+        <div class="brand-logo">
+            <span class="samir">SAMIR</span> <span class="dahit">DAHIT</span>
+        </div>
+        
+        <div class="line-divider"></div>
+
+        <div class="input-group">
+            <label><i class="fa-solid fa-user"></i> Target Profile Name</label>
+            <input type="text" id="targetName" placeholder="Enter victim/impostor name...">
+        </div>
+
+        <div class="input-group">
+            <label><i class="fa-solid fa-link"></i> Target Profile URL / Link</label>
+            <input type="text" id="targetLink" placeholder="https://facebook.com/...">
+        </div>
+
+        <div class="input-group">
+            <label><i class="fa-solid fa-triangle-exclamation"></i> Select Report Type</label>
+            <select id="reportType">
+                <option value="impostor">Impostor / Fake Account (My Identity)</option>
+                <option value="pretending">Pretending to be a Friend</option>
+                <option value="harassment">Harassment / Cyberbullying</option>
+                <option value="underage">Underage Account Report (Under 13)</option>
+                <option value="hacked">Hacked / Compromised Account Appeal</option>
+            </select>
+        </div>
+
+        <button class="gen-btn" onclick="generateAppeal()">Generate New Appeal</button>
+
+        <div class="output-box" id="outputBox">
+            <div class="output-title">🔥 Unique Appeal Generated 🔥</div>
+            <div class="appeal-text" id="appealResult"></div>
+            <button class="copy-btn" onclick="copyAppeal()">Copy Appeal Text</button>
+        </div>
+
+        <div class="line-divider"></div>
+        <div class="copyright">SYSTEM PANEL DEVELOPED BY SAMIR DAHIT © 2026</div>
+    </div>
+
+
+    <div class="vip-container">
+        <div class="header-tag"><i class="fa-solid fa-file-shield"></i> Premium Document Store</div>
+        
+        <div class="brand-logo">
+            <span class="docs-yellow">DOCUMENTS BUY FOR DM</span>
+        </div>
+        
+        <div class="line-divider"></div>
+
+        <div class="links-grid">
+            <a href="https://wa.me/+9779820442753" target="_blank" class="vip-btn whatsapp-link" onclick="playBeep()">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp Contact
+            </a>
+            <a href="https://www.instagram.com/samir.hero.16" target="_blank" class="vip-btn instagram-link" onclick="playBeep()">
+                <i class="fa-brands fa-instagram"></i> Instagram Profile
+            </a>
+            <a href="https://t.me/Samir_Eraxx" target="_blank" class="vip-btn telegram-link" onclick="playBeep()">
+                <i class="fa-brands fa-telegram"></i> Telegram Channel
+            </a>
+            <a href="https://www.facebook.com/thw.samir" target="_blank" class="vip-btn facebook-link" onclick="playBeep()">
+                <i class="fa-brands fa-facebook-f"></i> Facebook Handle
+            </a>
+        </div>
+
+        <div class="line-divider"></div>
+        <div class="copyright">SECURED & MANAGED BY SAMIR DAHIT © 2026</div>
+    </div>
+
+</div>
+
+<script>
+    // MATRIX RAIN LOGIC
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const letters = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ☠⚡☣★';
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function drawMatrix() {
+        ctx.fillStyle = 'rgba(2, 2, 2, 0.06)'; 
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.font = fontSize + 'px monospace';
+        for (let i = 0; i < drops.length; i++) {
+            const text = letters[Math.floor(Math.random() * letters.length)];
+            ctx.fillStyle = Math.random() > 0.5 ? '#ff0000' : '#00ff00';
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.98) drops[i] = 0;
+            drops[i]++;
+        }
+    }
+    setInterval(drawMatrix, 30);
+
+    function playBeep() {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(900, audioCtx.currentTime);
+        gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        oscillator.start();
+        oscillator.stop(audioCtx.currentTime + 0.08);
+    }
+
+    function getRandomElement(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    // 🔥 INFINITE AUTOMATIC MIXER CORE ENGINE (15,000+ COMBINATIONS)
+    function generateAppeal() {
+        playBeep();
+        const name = document.getElementById('targetName').value.trim();
+        const link = document.getElementById('targetLink').value.trim();
+        const type = document.getElementById('reportType').value;
+
+        if(!name || !link) {
+            alert("⚠️ Error: Please enter Target Name and Profile Link first!");
+            return;
+        }
+
+        // 1. GREETINGS (10 Expanded VIP Options)
+        const greetings = [
+            "Dear Facebook Security Review Team,", 
+            "Hello Meta Help Center Team,", 
+            "Respected Support Administration,", 
+            "Dear Meta Community Standards Operations Unit,",
+            "To the Security Operations Desk Area,", 
+            "Official Meta Trust & Safety Department,",
+            "Dear Facebook Legal & Privacy Operations Center,", 
+            "Attention: Facebook Account Enforcement Unit,",
+            "Meta Safety & Trust Operational Department,",
+            "To the Facebook Security Enforcement Desk,"
+        ];
+
+        // 2. OPENING PHRASES (Massively loaded for variations)
+        const openings = {
+            impostor: [
+                "I am writing to formally log an emergency report regarding a malicious identity theft case ongoing on your network.",
+                "This is an official administrative request concerning a fraudulent profile that is misusing my legal name and identity.",
+                "I am tracking an unauthorized profile that has cloned my complete personal identity to deceive Facebook members.",
+                "An urgent community guidelines violation report is being filed here against a newly created fake impersonation account.",
+                "I need to bring to your immediate attention a severe identity breach case involving a clone profile mimicking me.",
+                "This report is directed at a fraudulent user entity that is purposefully duplicating my credentials to exploit users.",
+                "I am contacting support to request an emergency evaluation of an identity cloning setup targeting my real name.",
+                "A malicious actor has launched a duplicate network profile to compromise my reputation and violate your core standards."
+            ],
+            pretending: [
+                "I am lodging a formal security complaint regarding a fraudulent user page that is pretending to be a close friend of mine.",
+                "An account has emerged on the platform that is actively stealing the identity and credentials of my verified associate.",
+                "This is to report a coordinated identity duplication attempt targeting a real member of my connection loop.",
+                "I have identified a scam entity that has cloned a friend's details in order to run malicious social engineering hacks.",
+                "This report details a serious violation where an explicit entity is copying my close friend's details to run phishing tricks."
+            ],
+            harassment: [
+                "I am submitting an official distress complaint against a rogue user who is engaged in targeted cyberbullying campaigns.",
+                "This documentation outlines cases of non-stop targeted abuse, severe intimidation, and toxic behavior from a specific handle.",
+                "I am reporting extensive terms of service violations regarding relentless personal attacks and digital harassment.",
+                "A malicious profile is repeatedly breaching safety rules by threatening members and executing digital harassment.",
+                "I am filing a security report regarding explicit cyber-bullying acts being performed against me by an abusive user."
+            ],
+            underage: [
+                "I am writing to report an explicit safety violation regarding the minimum age limitation policy on Meta platforms.",
+                "This is a priority submission concerning a child under the legal age of 13 currently managing an active profile.",
+                "I am filing an urgent safety review case against an underage individual who has bypassed your initial registration filters.",
+                "An active profile has been found that completely breaches Meta's child safety regulations by operating under the age threshold.",
+                "This notice is filed to notify your compliance division about a safety threshold breach involving a minor under 13."
+            ],
+            hacked: [
+                "I am lodging an emergency support ticket regarding my compromised, hijacked, or forcefully breached Facebook profile.",
+                "My authentic account has been forcefully accessed by an unknown third party, and I require manual verification assistance.",
+                "This is a formal identity ownership appeal to reclaim access to my personal account which was locked out by an attacker.",
+                "I am currently blocked from my primary profile because a malicious intruder breached the system and altered my master keys.",
+                "An urgent technical review is required to restore access to my account which was recently hacked and compromised."
+            ]
+        };
+
+        // 3. TARGET DATA FORMATS (5 Layout Styles)
+        const details = [
+            `\n\n[Violator Credentials Details]\n- Target Profile Identity: ${name}\n- Target Permanent Link: ${link}\n\n`,
+            `\n\n[Offending Account Signature]\n- Account Name Tag: ${name}\n- Live Tracking Hyperlink: ${link}\n\n`,
+            `\n\n[Reported Entity Properties]\n- False Name Used: ${name}\n- Target Profile URL Location: ${link}\n\n`,
+            `\n\n[Subject Account Log Specs]\n- Identified Name: ${name}\n- Direct Platform Link: ${link}\n\n`,
+            `\n\n[Target Audit Coordinates]\n- Offending Name: ${name}\n- Verified Address URL: ${link}\n\n`
+        ];
+
+        // 4. MAIN ACTION BODIES (Massively upgraded)
+        const bodies = {
+            impostor: [
+                "This cloned handle is sending phishing links to my close contacts, uploading duplicate photos, and intentionally ruining my real-world reputation. Please terminate it immediately.",
+                "The person managing this fake engine is contacting my family members with scam requests while pretending to be me. Kindly take action under the absolute identity theft laws.",
+                "This entity is monitoring my current friends list and downloading my private imagery without any dynamic permission. An instant network block is required.",
+                "It is a targeted malicious system designed to scam people using my face and name. Please verify my data logs and wipe this fake profile permanently.",
+                "They are attempting to steal financial information from my contacts by posing as my official handle. Kindly pull down this setup to secure the grid.",
+                "This counterfeit account is actively spreading disinformation while masking under my persona. Please review my attached system metadata and delete this clone.",
+                "The target is executing targeted acts of fraud and identity exploitation while using my name and assets. Shut down this profile swiftly.",
+                "This fake account poses a security risk to my direct associates as it copies my identity details day-by-day. Permanent deletion is necessary."
+            ],
+            pretending: [
+                "The operator of this fake setup is distributing scam messages and lying to mutual friends about emergencies. Please perform a rigorous ID check.",
+                "This fake profile is harvesting data from real users while hiding behind my friend's stolen name. Kindly execute an administrative ban.",
+                "It is a clear violation of real-name guidelines that creates an unsafe user experience. I request your security team to execute an absolute takedown.",
+                "They are utilizing duplicate graphic assets to build trust and deceive people. Immediate restriction is heavily recommended to prevent frauds."
+            ],
+            harassment: [
+                "The aggressive behavior of this user breaks standard cyber safety laws and targets personal peace. Check their active logs.",
+                "This profile makes the network incredibly toxic by running hate speech threads and personal slurs. It requires zero-tolerance enforcement.",
+                "The explicit text and hostile messages originating from this specific account are completely unacceptable. Please apply a permanent hardware ban.",
+                "They are constantly executing digital defamation and utilizing multiple threads to bypass blocks. Restrict their complete access instantly."
+            ],
+            underage: [
+                "This child is obviously under the age of 13 and is exposing themselves to severe digital hazards. Please deactivate the profile immediately.",
+                "The user does not satisfy the legal COPPA age limit conditions. Kindly remove the account to keep your platform compliant with child laws.",
+                "The age provided during the creation of this page is completely falsified. I request an operational team to remove this minor's footprint.",
+                "Operating this service below 13 creates massive legal vulnerabilities. Please inspect the visual media uploaded and suspend this profile."
+            ],
+            hacked: [
+                "The attacker has successfully locked out my devices, changed my recovery phone number, and modified the primary secure email. I can provide national government ID proof.",
+                "I no longer hold administrative permissions on this grid. The hijacker is posting unauthorized elements on my live feed. Freezing the handle is critical.",
+                "Strange logins from untrusted IP spaces have been recorded. I request a manual security overwrite to clean my database and log out all devices.",
+                "My security protocols were breached yesterday. I am fully prepared to upload legal documentation to prove my authentic ownership and reset the system."
+            ]
+        };
+
+        // 5. FINAL CLOSINGS (10 High Priority Closing Styles)
+        const closings = [
+            "Thank you for maintaining digital trust and enforcing these guidelines swiftly.",
+            "I highly appreciate your prompt intervention and continuous dedication to user protection.",
+            "Please audit this specific threat index immediately to protect the ecosystem. Sincerely.",
+            "Hoping for an automated or manual high-priority resolution to preserve privacy safety. Thanks.",
+            "I look forward to an expedited enforcement action regarding this security matter.",
+            "Thank you for your immediate support in keeping the community safe and authentic.",
+            "Kindly update me once the administrative takedown is successfully executed. Best regards.",
+            "Your prompt action will prevent further violations and protect innocent users. Respectfully.",
+            "Thank you for your active attention to this critical security issue. Best regards.",
+            "I trust Meta's system enforcement to address this security violation promptly. Cordially."
+        ];
+
+        // 🎲 INFINITE AUTO-COMBINATION MATRIX GENERATION
+        const finalAppeal = 
+            getRandomElement(greetings) + "\n\n" + 
+            getRandomElement(openings[type]) + 
+            getRandomElement(details) + 
+            getRandomElement(bodies[type]) + "\n\n" + 
+            getRandomElement(closings);
+
+        document.getElementById('appealResult').innerText = finalAppeal;
+        document.getElementById('outputBox').style.display = "block";
+    }
+
+    function copyAppeal() {
+        playBeep();
+        const text = document.getElementById('appealResult').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            alert("✅ VIP Unique Appeal copied to clipboard!");
+        });
+    }
+</script>
+</body>
+</html>
